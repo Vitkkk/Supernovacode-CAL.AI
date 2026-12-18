@@ -3,6 +3,7 @@ plugins {
 }
 
 def ks = System.getenv("SN_KEYSTORE_FILE")
+def hasKs = ks != null && new File(ks).exists()
 
 android {
     namespace "ai.cal.supernova"
@@ -18,7 +19,7 @@ android {
 
     signingConfigs {
         release {
-            if (ks != null && new File(ks).exists()) {
+            if (hasKs) {
                 storeFile file(ks)
                 storePassword System.getenv("SN_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("SN_KEY_ALIAS")
@@ -30,7 +31,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig (ks != null && new File(ks).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig = hasKs ? signingConfigs.release : signingConfigs.debug
         }
     }
 
