@@ -1,0 +1,11 @@
+<resources>
+    <color name="ceu">#0F0B1E</color>
+    <style name="Theme.Supernova" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ceu</item>
+        <item name="android:statusBarColor">@color/ceu</item>
+        <item name="android:navigationBarColor">@color/ceu</item>
+        <item name="android:colorAccent">#FF5E87</item>
+        <item name="android:colorPrimary">@color/ceu</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
